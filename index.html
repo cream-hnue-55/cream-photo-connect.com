@@ -89,10 +89,8 @@
 
         <aside class="hero-side-cards">
           <article class="side-card" id="sideCreativeCard">
-            <img
-              src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80"
-              alt="Góc Sáng tạo & Kỹ thuật chụp ảnh"
-            />
+            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80"
+              alt="Góc Sáng tạo & Kỹ thuật chụp ảnh" />
             <div class="side-card-overlay">
               <span class="side-kicker">GÓC SÁNG TẠO</span>
               <h3>Kỹ thuật &amp; Bố cục</h3>
@@ -101,10 +99,8 @@
           </article>
 
           <article class="side-card" id="sideFavoriteCard">
-            <img
-              src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=700&q=80"
-              alt="Bảng xếp hạng ảnh yêu thích"
-            />
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=700&q=80"
+              alt="Bảng xếp hạng ảnh yêu thích" />
             <div class="side-card-overlay">
               <span class="side-kicker">XẾP HẠNG YÊU THÍCH</span>
               <h3>Top ảnh nổi bật</h3>
@@ -152,6 +148,27 @@
       <!-- Thư viện ảnh cộng đồng & ảnh vừa tải lên -->
       <section id="gallerySection" class="gallery-section">
         <div class="gallery-header">
+          <section id="firebase-app">
+            <!-- Thanh đăng nhập / trạng thái tài khoản -->
+            <div id="auth-bar">
+              <span id="user-status">Đang kiểm tra trạng thái...</span>
+              <input type="email" id="login-email" placeholder="Email đăng nhập">
+              <input type="password" id="login-password" placeholder="Mật khẩu">
+              <button id="btn-login" type="button">Đăng nhập</button>
+              <button id="btn-logout" type="button" style="display: none;">Đăng xuất</button>
+            </div>
+
+            <!-- Form đăng bài mới (chỉ hiện khi đã đăng nhập) -->
+            <form id="post-form" style="display: none;">
+              <input type="text" id="post-title" placeholder="Tiêu đề / chú thích ảnh" required>
+              <input type="text" id="post-topic" placeholder="Chủ đề (ví dụ: phong-canh, chan-dung)">
+              <input type="url" id="post-image-url" placeholder="Đường dẫn ảnh (https://...)" required>
+              <button type="submit">Đăng bài</button>
+            </form>
+
+            <!-- Danh sách bài đăng lấy từ Firestore -->
+            <div id="post-list"></div>
+          </section>
           <div>
             <h2>Thư viện ảnh nổi bật</h2>
             <div class="gallery-stats">
@@ -370,7 +387,7 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="script.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 
 </html>

@@ -1,3 +1,196 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {
+  getFirestore,
+  collection,
+  doc,
+  getDoc,
+  addDoc,
+  deleteDoc,
+  onSnapshot,
+  query,
+  orderBy,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB9bzmMYjRwKFM01JmrDFoHTdyvdiM87gII",
+  authDomain: "photographyconnect-94810.firebaseapp.com",
+  projectId: "photographyconnect-94810",
+  storageBucket: "photographyconnect-94810.firebasestorage.app",
+  messagingSenderId: "817726270514",
+  appId: "1:817726270514:web:8dc88859706c57049a202b",
+  measurementId: "G-148REJGC16"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const userStatusEl = document.getElementById("user-status");
+const loginEmailEl = document.getElementById("login-email");
+const loginPasswordEl = document.getElementById("login-password");
+const btnLoginEl = document.getElementById("btn-login");
+const btnLogoutEl = document.getElementById("btn-logout");
+const postFormEl = document.getElementById("post-form");
+const postTitleEl = document.getElementById("post-title");
+const postTopicEl = document.getElementById("post-topic");
+const postImageUrlEl = document.getElementById("post-image-url");
+const postListEl = document.getElementById("post-list");
+
+let currentUser = null;
+let isCurrentUserAdmin = false;
+let latestPhotos = [];
+
+async function checkAdminRole(uid) {
+  try {
+    const snap = await getDoc(doc(db, "users", uid));
+    return snap.exists() && snap.data().role === "admin";
+  } catch (err) {
+    console.error("Lỗi kiểm tra quyền:", err);
+    return false;
+  }
+}
+
+function renderFirestorePosts() {
+  if (!postListEl) return;
+  postListEl.innerHTML = "";
+
+  if (latestPhotos.length === 0) {
+    postListEl.innerHTML = "<p>Chưa có bài ảnh nào trên Firestore.</p>";
+    return;
+  }
+
+  latestPhotos.forEach((item) => {
+    const card = document.createElement("article");
+    card.className = "firestore-post-card";
+
+    const canDelete =
+      currentUser && (currentUser.uid === item.authorId || isCurrentUserAdmin);
+
+    card.innerHTML = `
+      <img src="${item.imageUrl}" alt="${item.title || "Ảnh"}" style="max-width: 100%; height: auto; display: block;">
+      <div>
+        <h4>${item.title || "Không có tiêu đề"}</h4>
+        <small>Chủ đề: ${item.topic || "chung"}</small>
+      </div>
+    `;
+
+    if (canDelete) {
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.textContent = "Xóa";
+      delBtn.addEventListener("click", async () => {
+        try {
+          await deleteDoc(doc(db, "photos", item.id));
+        } catch (err) {
+          alert("Không thể xóa bài: " + err.message);
+        }
+      });
+      card.appendChild(delBtn);
+    }
+
+    postListEl.appendChild(card);
+  });
+}
+
+if (btnLoginEl) {
+  btnLoginEl.addEventListener("click", async () => {
+    const email = loginEmailEl?.value.trim() || "";
+    const password = loginPasswordEl?.value || "";
+    if (!email || !password) {
+      alert("Vui lòng nhập đầy đủ email và mật khẩu.");
+      return;
+    }
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      if (loginPasswordEl) loginPasswordEl.value = "";
+    } catch (err) {
+      alert("Đăng nhập thất bại: " + err.message);
+    }
+  });
+}
+
+if (btnLogoutEl) {
+  btnLogoutEl.addEventListener("click", async () => {
+    try {
+      await signOut(auth);
+    } catch (err) {
+      alert("Đăng xuất thất bại: " + err.message);
+    }
+  });
+}
+
+if (postFormEl) {
+  postFormEl.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!currentUser) {
+      alert("Bạn cần đăng nhập để đăng bài.");
+      return;
+    }
+
+    const title = postTitleEl?.value.trim() || "";
+    const topic = postTopicEl?.value.trim() || "chung";
+    const imageUrl = postImageUrlEl?.value.trim() || "";
+    if (!title || !imageUrl) return;
+
+    try {
+      await addDoc(collection(db, "photos"), {
+        title,
+        topic,
+        imageUrl,
+        authorId: currentUser.uid,
+        authorEmail: currentUser.email || "",
+        createdAt: serverTimestamp()
+      });
+      postFormEl.reset();
+    } catch (err) {
+      alert("Đăng bài thất bại: " + err.message);
+    }
+  });
+}
+
+onAuthStateChanged(auth, async (user) => {
+  currentUser = user;
+  if (user) {
+    isCurrentUserAdmin = await checkAdminRole(user.uid);
+    if (userStatusEl) {
+      userStatusEl.textContent = isCurrentUserAdmin
+        ? `Admin: ${user.email}`
+        : `Đã đăng nhập: ${user.email}`;
+    }
+    if (loginEmailEl) loginEmailEl.style.display = "none";
+    if (loginPasswordEl) loginPasswordEl.style.display = "none";
+    if (btnLoginEl) btnLoginEl.style.display = "none";
+    if (btnLogoutEl) btnLogoutEl.style.display = "inline-block";
+    if (postFormEl) postFormEl.style.display = "block";
+  } else {
+    isCurrentUserAdmin = false;
+    if (userStatusEl) userStatusEl.textContent = "Chưa đăng nhập (chế độ xem)";
+    if (loginEmailEl) loginEmailEl.style.display = "inline-block";
+    if (loginPasswordEl) loginPasswordEl.style.display = "inline-block";
+    if (btnLoginEl) btnLoginEl.style.display = "inline-block";
+    if (btnLogoutEl) btnLogoutEl.style.display = "none";
+    if (postFormEl) postFormEl.style.display = "none";
+  }
+  renderFirestorePosts();
+});
+
+const photosQuery = query(collection(db, "photos"), orderBy("createdAt", "desc"));
+onSnapshot(
+  photosQuery,
+  (snapshot) => {
+    latestPhotos = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+    renderFirestorePosts();
+  },
+  (err) => {
+    console.error("Lỗi đọc collection photos:", err);
+  }
+);
 const dropZone = document.getElementById("dropZone");
 const fileInput = document.getElementById("fileInput");
 const cameraInput = document.getElementById("cameraInput");
@@ -885,7 +1078,7 @@ function renderGallery() {
       saveDatabase();
       renderGallery();
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(window.location.href).catch(() => {});
+        navigator.clipboard.writeText(window.location.href).catch(() => { });
       }
       showToast(`Đã sao chép liên kết chia sẻ "${photo.name}"!`);
     });
