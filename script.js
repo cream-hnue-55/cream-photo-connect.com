@@ -19,7 +19,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyB9bzmMYjRwKFM01JmrDFoHTdyvdiM87gII",
+  apiKey: "AIzaSyB9bzmMYjRwKfM01JmeDFoHIdyvdiM87gU",
   authDomain: "photographyconnect-94810.firebaseapp.com",
   projectId: "photographyconnect-94810",
   storageBucket: "photographyconnect-94810.firebasestorage.app",
