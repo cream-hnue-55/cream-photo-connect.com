@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhotoGraphy — Cộng đồng Chia sẻ Ảnh</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Thanh thông báo nổi bật -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <span>🌿 Khám phá &amp; Kết nối <strong>cộng đồng nhiếp ảnh</strong></span>
+      <span>📸 Tải ảnh từ <strong>máy ảnh &amp; điện thoại</strong></span>
+      <span>❤️ Tạo thư mục <strong>yêu thích riêng</strong></span>
+      <span>✨ Học kỹ thuật chụp ảnh <strong>từ chuyên gia</strong></span>
+    </div>
+  </div>
+
+  <!-- Thanh điều hướng -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true">📷</span>
+        <span>PhotoGraphy</span>
+      </a>
+
+      <div class="nav-links">
+        <button type="button" class="nav-btn active" data-tab="explore">Khám phá</button>
+        <button type="button" class="nav-btn" data-tab="communities">Cộng đồng</button>
+        <button type="button" class="nav-btn" data-tab="creative">Sáng tạo</button>
+        <button type="button" class="nav-btn" data-tab="favorite">Yêu thích</button>
+        <button type="button" class="nav-btn" data-tab="upload">Tải ảnh lên</button>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" id="exportDbBtn" class="btn btn-secondary btn-sm hidden"
+          title="Tải xuống file JSON database">
+          <button type="button" id="quickUploadBtn" class="btn btn-primary btn-sm">
+            + Đăng ảnh mới
+          </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- MỤC 1: KHÁM PHÁ -->
+    <div id="view-explore" class="tab-view">
+      <!-- Bố cục Hero 2 cột + 2 thẻ nổi bật bên phải -->
+      <section class="hero-stage-grid" aria-label="Khám phá chủ đề nổi bật">
+        <div id="bookPageCard" class="hero-main-banner">
+          <div class="hero-main-content">
+            <span id="bookPageBadge" class="hero-badge">🌿 Chủ đề 1</span>
+            <h1 id="bookPageTitle">Thiên nhiên &amp; Phong cảnh</h1>
+            <p id="bookPageLead" class="book-lead">
+              Khám phá vẻ đẹp hùng vĩ của núi rừng, biển xanh và ánh bình minh dịu nhẹ qua từng khung hình.
+            </p>
+            <div class="hero-buttons">
+              <button type="button" id="bookViewTopicBtn" class="btn btn-primary">Xem ảnh chủ đề này</button>
+              <button type="button" id="bookUploadTopicBtn" class="btn btn-secondary">Đăng ảnh vào chủ đề</button>
+            </div>
+          </div>
+
+          <div class="hero-main-media">
+            <img id="bookPageImg" src="" alt="" />
+          </div>
+
+          <div class="hero-tabs">
+            <button type="button" class="hero-tab active" data-book-index="0">
+              <strong>🌿 Thiên nhiên</strong>
+              <span>Núi rừng &amp; biển cả</span>
+            </button>
+            <button type="button" class="hero-tab" data-book-index="1">
+              <strong>🦜 Chim chóc</strong>
+              <span>Động thực vật hoang dã</span>
+            </button>
+            <button type="button" class="hero-tab" data-book-index="2">
+              <strong>🧑 Con người</strong>
+              <span>Khoảnh khắc đời thường</span>
+            </button>
+            <button type="button" class="hero-tab" data-book-index="3">
+              <strong>🌌 Vũ trụ</strong>
+              <span>Bầu trời đêm &amp; sao</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="hero-side-cards">
+          <article class="side-card" id="sideCreativeCard">
+            <img
+              src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80"
+              alt="Góc Sáng tạo & Kỹ thuật chụp ảnh"
+            />
+            <div class="side-card-overlay">
+              <span class="side-kicker">GÓC SÁNG TẠO</span>
+              <h3>Kỹ thuật &amp; Bố cục</h3>
+              <p>Quy tắc 1/3, giờ vàng &amp; tips chuyên gia</p>
+            </div>
+          </article>
+
+          <article class="side-card" id="sideFavoriteCard">
+            <img
+              src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=700&q=80"
+              alt="Bảng xếp hạng ảnh yêu thích"
+            />
+            <div class="side-card-overlay">
+              <span class="side-kicker">XẾP HẠNG YÊU THÍCH</span>
+              <h3>Top ảnh nổi bật</h3>
+              <p>Lưu thư mục riêng &amp; xem bảng xếp hạng</p>
+            </div>
+          </article>
+        </aside>
+      </section>
+
+      <!-- 4 thẻ tính năng nổi bật -->
+      <section class="trust-bar" aria-label="Tính năng nổi bật">
+        <div class="trust-card">
+          <span class="trust-icon">📸</span>
+          <div>
+            <strong>Đa dạng chủ đề</strong>
+            <p>Thiên nhiên, chim chóc, con người, vũ trụ</p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <span class="trust-icon">☁️</span>
+          <div>
+            <strong>Tải ảnh siêu nhanh</strong>
+            <p>Kéo thả hoặc chụp camera trực tiếp</p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <span class="trust-icon">❤️</span>
+          <div>
+            <strong>Thư mục yêu thích</strong>
+            <p>Phân loại &amp; lưu giữ khoảnh khắc đẹp</p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <span class="trust-icon">✨</span>
+          <div>
+            <strong>Bí quyết chuyên gia</strong>
+            <p>Hướng dẫn bố cục, ánh sáng &amp; hậu kỳ</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bộ lọc nhanh theo chủ đề cộng đồng -->
+      <section id="topicBar" class="topic-bar" aria-label="Lọc theo chủ đề"></section>
+
+      <!-- Thư viện ảnh cộng đồng & ảnh vừa tải lên -->
+      <section id="gallerySection" class="gallery-section">
+        <div class="gallery-header">
+          <div>
+            <h2>Thư viện ảnh nổi bật</h2>
+            <div class="gallery-stats">
+              <span id="photoCount">0 ảnh</span>
+              <span class="dot">•</span>
+              <span id="activeTopicLabel">Tất cả chủ đề</span>
+            </div>
+          </div>
+          <button id="clearUserPhotosBtn" type="button" class="btn btn-danger-outline hidden">
+            Xóa ảnh đã tải lên
+          </button>
+        </div>
+
+        <div id="galleryGrid" class="gallery-grid"></div>
+
+        <div class="load-more-wrap">
+          <button id="loadMoreBtn" type="button" class="btn btn-secondary hidden">
+            Xem thêm ảnh
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- MỤC 2: TẢI ẢNH LÊN -->
+    <div id="view-upload" class="tab-view hidden">
+      <div class="tab-banner">
+        <div class="tab-banner-icon" aria-hidden="true">📸</div>
+        <div>
+          <h2>Không gian Tải ảnh lên</h2>
+          <p>Chọn ảnh từ máy ảnh, điện thoại hoặc chụp trực tiếp để chia sẻ vào cộng đồng bạn yêu thích.</p>
+        </div>
+      </div>
+      <!-- Khu vực Tải ảnh lên -->
+      <section id="uploadSection" class="upload-panel">
+        <div class="section-head">
+          <div>
+            <h2>Tải ảnh lên cộng đồng</h2>
+            <p>Chọn ảnh từ thiết bị hoặc chụp trực tiếp bằng camera điện thoại</p>
+          </div>
+        </div>
+
+        <div id="dropZone" class="drop-zone" aria-label="Khu vực kéo thả hoặc chọn ảnh">
+          <div class="drop-zone-icon" aria-hidden="true">☁️</div>
+          <h3>Kéo &amp; thả ảnh vào đây</h3>
+          <p class="drop-zone-hint">Hỗ trợ JPG, PNG, WebP, HEIC • Tải nhiều ảnh cùng lúc</p>
+
+          <div class="upload-controls">
+            <select id="uploadTopicSelect" class="topic-select" aria-label="Chọn chủ đề cộng đồng">
+              <option value="nature">🌿 Chủ đề: Thiên nhiên</option>
+              <option value="wildlife">🦜 Chủ đề: Chim chóc &amp; Động thực vật</option>
+              <option value="people">🧑 Chủ đề: Con người</option>
+              <option value="space">🌌 Chủ đề: Vũ trụ &amp; Thiên văn</option>
+            </select>
+
+            <label for="fileInput" class="btn btn-primary">
+              Chọn ảnh từ thiết bị
+            </label>
+            <label for="cameraInput" class="btn btn-secondary">
+              Chụp ảnh mới
+            </label>
+          </div>
+
+          <input id="fileInput" type="file" accept="image/*" multiple hidden />
+          <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden />
+        </div>
+      </section>
+    </div>
+
+    <!-- MỤC 3: CỘNG ĐỒNG -->
+    <div id="view-communities" class="tab-view hidden">
+      <div class="tab-banner">
+        <div class="tab-banner-icon" aria-hidden="true">🤝</div>
+        <div>
+          <h2>Không gian Cộng đồng Nhiếp ảnh</h2>
+          <p>Kết nối với những người cùng đam mê thiên nhiên, chim chóc, nghệ thuật, ẩm thực và công nghệ.</p>
+        </div>
+      </div>
+      <!-- Khu vực Cộng đồng kết nối -->
+      <section id="communitiesSection" class="communities-section">
+        <div class="section-head communities-head">
+          <div>
+            <h2>Cộng đồng nhiếp ảnh</h2>
+            <p>Tham gia nhóm bạn yêu thích hoặc tự mở rộng cộng đồng chủ đề mới</p>
+          </div>
+          <button type="button" id="toggleAddCommunityBtn" class="btn btn-primary btn-sm">
+            + Mở rộng cộng đồng
+          </button>
+        </div>
+
+        <form id="addCommunityForm" class="add-community-form hidden">
+          <input id="newCommIcon" type="text" maxlength="4" placeholder="Biểu tượng (vd: 🌸)" value="🌸" required />
+          <input id="newCommName" type="text" placeholder="Tên cộng đồng / chủ đề mới" required />
+          <input id="newCommLead" type="text" placeholder="Lời dẫn đề ngắn gọn (~20 từ)" required />
+          <button type="submit" class="btn btn-primary btn-sm">Tạo cộng đồng</button>
+        </form>
+
+        <div id="communitiesGrid" class="communities-grid"></div>
+      </section>
+    </div>
+
+    <!-- MỤC 4: SÁNG TẠO -->
+    <div id="view-creative" class="tab-view hidden">
+      <div class="tab-banner">
+        <div class="tab-banner-icon" aria-hidden="true">✨</div>
+        <div>
+          <h2>Góc Sáng tạo &amp; Kỹ thuật Chụp ảnh</h2>
+          <p>Học cách sắp xếp bố cục, tạo chiều sâu tiền cảnh – hậu cảnh và bí quyết từ các chuyên gia.</p>
+        </div>
+      </div>
+      <!-- Mục Sáng tạo: Bố cục, Tiền cảnh, Hậu cảnh & Tips chuyên gia -->
+      <section id="creativeSection" class="creative-section">
+        <div class="section-head">
+          <div>
+            <h2>Sáng tạo &amp; Kỹ thuật chụp ảnh</h2>
+            <p>Tổng hợp cách chụp, bố cục, xử lý tiền cảnh – hậu cảnh và chia sẻ từ chuyên gia</p>
+          </div>
+        </div>
+
+        <div id="creativeGrid" class="creative-grid"></div>
+      </section>
+    </div>
+
+    <!-- MỤC 5: YÊU THÍCH -->
+    <div id="view-favorite" class="tab-view hidden">
+      <div class="tab-banner">
+        <div class="tab-banner-icon" aria-hidden="true">❤️</div>
+        <div>
+          <h2>Không gian Yêu thích &amp; Bảng xếp hạng</h2>
+          <p>Tạo thư mục lưu trữ ảnh yêu thích của riêng bạn, theo dõi hoạt động tương tác và xem bảng xếp hạng theo
+            từng chủ đề.</p>
+        </div>
+      </div>
+
+      <!-- Thư mục yêu thích của người dùng -->
+      <section class="fav-section">
+        <div class="section-head communities-head">
+          <div>
+            <h2>Thư mục của tôi</h2>
+            <p>Phân loại những bức ảnh bạn yêu thích vào các thư mục riêng</p>
+          </div>
+          <button type="button" id="toggleAddFolderBtn" class="btn btn-primary btn-sm">
+            + Tạo thư mục mới
+          </button>
+        </div>
+
+        <form id="addFolderForm" class="add-community-form hidden">
+          <input id="newFolderIcon" type="text" maxlength="4" placeholder="Biểu tượng (vd: ⭐)" value="⭐" required />
+          <input id="newFolderName" type="text" placeholder="Tên thư mục (vd: Ảnh hoàng hôn)" required />
+          <button type="submit" class="btn btn-primary btn-sm">Tạo thư mục</button>
+        </form>
+
+        <div id="favFoldersBar" class="fav-folders-bar"></div>
+        <div id="favPhotosGrid" class="gallery-grid"></div>
+      </section>
+
+      <!-- Hoạt động tương tác & Bảng xếp hạng -->
+      <div class="fav-bottom-grid">
+        <section class="fav-panel">
+          <div class="section-head communities-head">
+            <div>
+              <h2>Bảng xếp hạng yêu thích</h2>
+              <p>Top ảnh được yêu thích nhất theo từng chủ đề</p>
+            </div>
+            <select id="leaderboardTopicSelect" class="topic-select" aria-label="Chọn chủ đề xếp hạng"></select>
+          </div>
+          <div id="leaderboardList" class="leaderboard-list"></div>
+        </section>
+
+        <section class="fav-panel">
+          <div class="section-head communities-head">
+            <div>
+              <h2>Hoạt động tương tác</h2>
+              <p>Lịch sử thích ảnh và quản lý thư mục của bạn</p>
+            </div>
+            <button type="button" id="clearActivityBtn" class="btn btn-danger-outline btn-sm">
+              Xóa lịch sử
+            </button>
+          </div>
+          <ul id="favActivityList" class="fav-activity-list"></ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal đọc bài hướng dẫn chi tiết (Mục Sáng tạo) -->
+  <div id="articleModal" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Bài hướng dẫn chụp ảnh">
+    <div class="article-modal-box">
+      <button id="articleCloseBtn" type="button" class="article-close" aria-label="Đóng">&times;</button>
+      <img id="articleImg" src="" alt="" class="article-cover" />
+      <div class="article-body">
+        <span id="articleTag" class="creative-tag"></span>
+        <h3 id="articleTitle"></h3>
+        <p id="articleExpert" class="article-expert"></p>
+        <p id="articleIntro" class="article-intro"></p>
+        <ol id="articleSteps" class="article-steps"></ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox xem ảnh lớn -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <button id="lightboxClose" type="button" class="lightbox-close" aria-label="Đóng">&times;</button>
+    <img id="lightboxImg" src="" alt="Ảnh phóng to" />
+    <div class="lightbox-meta">
+      <h3 id="lightboxTitle"></h3>
+      <p id="lightboxCaption"></p>
+      <div class="lightbox-comments-wrap">
+        <ul id="lightboxCommentsList" class="lightbox-comments-list"></ul>
+        <form id="lightboxCommentForm" class="lightbox-comment-form">
+          <input id="lightboxCommentInput" type="text" placeholder="Viết bình luận của bạn..." required />
+          <button type="submit" class="btn btn-primary btn-sm">Gửi</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

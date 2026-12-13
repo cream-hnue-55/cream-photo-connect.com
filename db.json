@@ -1,0 +1,38 @@
+{
+  "version": "1.0.0",
+  "appName": "PhotoConnect",
+  "communities": [
+    {
+      "id": "nature",
+      "icon": "🌿",
+      "name": "Thiên nhiên & Phong cảnh",
+      "members": 1280,
+      "joined": true,
+      "desc": "Chia sẻ ảnh núi rừng, biển cả, bình minh và những chuyến đi."
+    },
+    {
+      "id": "wildlife",
+      "icon": "🦜",
+      "name": "Chim chóc & Động thực vật",
+      "members": 845,
+      "joined": false,
+      "desc": "Góc dành cho người yêu chim trời, thú rừng, côn trùng và hoa lá."
+    },
+    {
+      "id": "people",
+      "icon": "🧑",
+      "name": "Con người & Đời sống",
+      "members": 1520,
+      "joined": false,
+      "desc": "Chân dung, khoảnh khắc đường phố và câu chuyện thường ngày."
+    },
+    {
+      "id": "space",
+      "icon": "🌌",
+      "name": "Vũ trụ & Thiên văn",
+      "members": 610,
+      "joined": false,
+      "desc": "Phơi sáng bầu trời đêm, dải Ngân Hà, mặt trăng và các vì sao."
+    }
+  ]
+}
