@@ -671,11 +671,11 @@ function loadDatabase() {
   }
 }
 
-const db = loadDatabase();
-let communities = db.communities;
-let photos = db.photos;
-let favoriteFolders = db.favoriteFolders || [];
-let favoriteActivities = db.favoriteActivities || [];
+const localDb = loadDatabase();
+let communities = localDb.communities;
+let photos = localDb.photos;
+let favoriteFolders = localDb.favoriteFolders || [];
+let favoriteActivities = localDb.favoriteActivities || [];
 let activeFavoriteFolderId = "all-liked";
 
 function saveDatabase() {
