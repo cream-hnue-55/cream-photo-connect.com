@@ -30,7 +30,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const db = getFirestore(app);
+const firestoreDb = getFirestore(app);
 const userStatusEl = document.getElementById("user-status");
 const loginEmailEl = document.getElementById("login-email");
 const loginPasswordEl = document.getElementById("login-password");
@@ -48,7 +48,7 @@ let latestPhotos = [];
 
 async function checkAdminRole(uid) {
   try {
-    const snap = await getDoc(doc(db, "users", uid));
+    const snap = await getDoc(doc(firestoreDb, "users", uid));
     return snap.exists() && snap.data().role === "admin";
   } catch (err) {
     console.error("Lỗi kiểm tra quyền:", err);
@@ -86,7 +86,7 @@ function renderFirestorePosts() {
       delBtn.textContent = "Xóa";
       delBtn.addEventListener("click", async () => {
         try {
-          await deleteDoc(doc(db, "photos", item.id));
+          await deleteDoc(doc(firestoreDb, "photos", item.id));
         } catch (err) {
           alert("Không thể xóa bài: " + err.message);
         }
@@ -139,7 +139,7 @@ if (postFormEl) {
     if (!title || !imageUrl) return;
 
     try {
-      await addDoc(collection(db, "photos"), {
+      await addDoc(collection(firestoreDb, "photos"), {
         title,
         topic,
         imageUrl,
@@ -180,7 +180,7 @@ onAuthStateChanged(auth, async (user) => {
   renderFirestorePosts();
 });
 
-const photosQuery = query(collection(db, "photos"), orderBy("createdAt", "desc"));
+const photosQuery = query(collection(firestoreDb, "photos"), orderBy("createdAt", "desc"));
 onSnapshot(
   photosQuery,
   (snapshot) => {
@@ -296,7 +296,7 @@ const SAMPLE_IMAGES = {
   `)
 };
 
-const DB_STORAGE_KEY = "photoconnect_db_v6";
+const DB_STORAGE_KEY = "photoconnect_firestoreDb_v6";
 const PAGE_SIZE = 12;
 
 const DEFAULT_COMMUNITIES = [
